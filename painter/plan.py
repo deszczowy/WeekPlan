@@ -1,17 +1,16 @@
 from datetime import datetime
 from planner import Schedule
 from options import Tool, Options, SortOrder, TitlePosition, WeekDaysRange
-from .picture import Picture
+from .paper import Paper
 from .days import DaysSelector
 from .captions import Captions
 
 
-class Plan(Picture):
+class Plan(Paper):
 
     def __init__(self, options: Options, schedule: Schedule, logger: Logger):
-        super().__init__(options.output_file_name, options.background)
+        super().__init__(options)
         self.logger = logger
-        self.options = options
         self.captions = Captions(self.options.wrapping_method, self.font)
         # We need full schedule to print the plan sheet
         self.schedule = schedule

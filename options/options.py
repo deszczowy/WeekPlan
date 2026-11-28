@@ -8,6 +8,7 @@ from .consts import (
     TALK_MAPPER, SORT_MAPPER, TITLE_POSITION_MAPPER,
     WEEKDAYS_RANGE_MAPPER, WRAPPING_METHOD_MAPPER
 )
+from .style import Style
 
 
 class Options:
@@ -19,6 +20,7 @@ class Options:
         self.days_range: WeekDaysRange = WeekDaysRange.ALL
         self.wrapping_method: WrappingMethod.SHORT
         self.background: str = None
+        self.style = Style()
 
         # Logging
         self.log_file: str = None
