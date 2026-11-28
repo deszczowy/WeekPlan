@@ -125,3 +125,21 @@ The schedule title is printed just below the weekly activity chart. You can deci
 |`hidden`|Don't print schedule title at all|
 
 Default is `left`.
+
+### Wrapping options
+
+```
+--wrap
+-w
+```
+Labels for activities on the plan should be as short and descriptive as possible. However, sometimes it is not possible to give a short name. With this option you can define what the program should do when it encounters text that exceeds the available width of the day column.
+
+|Value|Description|
+|---|---|
+|`cut`|Label will be cut to fit column|
+|`short`|Label will be shortened, and the fact of shortening will be indicated by adding an ellipsis at the end|
+|`multiline`|Label will be wrapped into multiline text|
+
+Default is `short`.
+
+Default is `left`.
