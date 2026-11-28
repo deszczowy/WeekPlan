@@ -44,7 +44,10 @@ class Picture:
         color = None
 
         if fill is not None:
-            color = ImageColor.getrgb(fill)
+            if type(fill) is tuple:
+                color = fill
+            else:
+                color = ImageColor.getrgb(fill)
 
         draw.rectangle(
             (x1, y1, x2, y2),
@@ -54,11 +57,15 @@ class Picture:
         )
 
     # Prints text on given position
-    def text(self, x, y, caption, size, background_is_dark=False):
+    def text(self, x, y, caption, size, color=None, background_is_dark=False):
         draw = ImageDraw.Draw(self.image)
         ufont = ImageFont.truetype(self.font, size)
         p = (x, y)
-        front_color = self.white if background_is_dark else self.black
+
+        front_color = color
+        if front_color is None:
+            front_color = self.white if background_is_dark else self.black
+
         draw.text(p, caption, fill=front_color, font=ufont)
     
     def paragraph(self, x: int, y: int, lines: [str], size: int, available_space: int, background_is_dark: bool=False) -> int:
@@ -68,12 +75,12 @@ class Picture:
         ufont = ImageFont.truetype(self.font, size)
         max_lines = int(available_space / size)
         if max_lines == 0:
-            self.text(x, y, lines[0], size, background_is_dark)
+            self.text(x, y, lines[0], size, background_is_dark=background_is_dark)
             return 1
         else:
             r = min(max_lines, len(lines))
             for i in range(0, r):
-                self.text(x, y, lines[i], size, background_is_dark)
+                self.text(x, y, lines[i], size, background_is_dark=background_is_dark)
                 y += size + 5
             return r
 

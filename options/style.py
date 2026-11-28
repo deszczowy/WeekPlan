@@ -6,10 +6,10 @@ class Style:
         self.day_line_color = (0, 0, 0)
         self.hour_line_color = (0, 0, 0)
 
-        ###
+        self.header_front_color = (0, 0, 0)
+        self.header_back_color = (240, 240, 240)
 
-        self.header_front_color = (255, 0, 0)
-        self.header_back_color = (255, 0, 0)
+        ###
 
         # Widths
         self.day_line_width = 10

@@ -41,6 +41,7 @@ class Paper(Picture):
     def print_labels(self):
         draw = ImageDraw.Draw(self.image)
         start_line = self.m.MARGIN_LEFT + self.m.GUTTER
+        font_size = 40
 
         for i in range(0, self.m.DAYS):
             xd = i * self.m.DAY_WIDTH
@@ -48,5 +49,6 @@ class Paper(Picture):
             y = 0
             day = self.week_days[i] # symbol
             label = WEEKDAYS[day] # full name
-            self.text(x, y, label, 40)
+            self.rectangle(x, y, x + self.m.DAY_WIDTH, y + self.m.MARGIN_TOP, fill=self.style.header_back_color)
+            self.text(x, y, label, font_size, color=self.style.header_front_color)
 
